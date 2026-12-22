@@ -74,7 +74,7 @@ bool LIC_fast_can_be_compressed_Test(uint8_cp eingabe, int anzahl)  ;
 bool Buffer_Has_Lic_Compression (uint8_cp eingabe, int anzahl) ;
 
 
-int LIC_Compress(LIC_status_p Status, uint8_p eingabe, int anzahl, uint8_p ausgabe, size_t max_speicher);
+int LIC_Compress(LIC_status_p Status, uint8_cp eingabe, int anzahl, uint8_p ausgabe, size_t max_speicher);
 /* 
  *  >0 Anzahl der Ergebnisbytes 
  *  <0 insufficient storage 
@@ -83,7 +83,7 @@ int LIC_Compress(LIC_status_p Status, uint8_p eingabe, int anzahl, uint8_p ausga
  */
 
 
-int LIC_Decompress(LIC_status_p Status, uint8_p eingabe, int anzahl, uint8_p ausgabe, size_t max_speicher);
+int LIC_Decompress(LIC_status_p Status, uint8_cp eingabe, int anzahl, uint8_p ausgabe, size_t max_speicher);
 /*
  *  Anzahl der Dekomprimierten Bytes 
  *  <0 insufficient storage 

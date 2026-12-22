@@ -11,7 +11,7 @@
 #include "LIC.h"
 
 
-void init_rng_by_time(prng_state_t *rng)
+static void init_rng_by_time(prng_state_t *rng)
 {
     /* Sekundengenaue Systemzeit (funktioniert unter Linux & ESP32 Arduino) */
     uint64_t t_sec = (uint64_t)time(NULL);
@@ -69,7 +69,7 @@ static inline uint32_t ror32(uint32_t val, unsigned int shift) {
 #include "Transfer_Rapit_MIA.h" 
 
 
-int find_basis_data (uint8_cp eingabe, int anzahl, uint8_cp *anfang, uint8_cp *ende) {
+static int find_basis_data (uint8_cp eingabe, int anzahl, uint8_cp *anfang, uint8_cp *ende) {
     if (anzahl <= 0) return -1 ;
     int mode = 0x7F & *eingabe++ ; // Oberstes Bit und 0x7F sind reserviert für einen Nachbrenner ……… 
     anzahl -- ;
@@ -106,7 +106,7 @@ void LIC_StatusUpdate ( LIC_status_p Status , uint8_cp eingabe, int anzahl ) {
     ReCodeChar (Anfang, (int)(Ende-Anfang), Status) ;
 }
 
-int LIC_Compress(LIC_status_p Status, uint8_p eingabe, int anzahl, uint8_p ausgabe, size_t max_speicher) {
+int LIC_Compress(LIC_status_p Status, uint8_cp eingabe, int anzahl, uint8_p ausgabe, size_t max_speicher) {
 /* 
  *  >0 Anzahl der Ergebnisbytes 
  *  <0 insufficient storage 
@@ -174,7 +174,7 @@ int LIC_Compress(LIC_status_p Status, uint8_p eingabe, int anzahl, uint8_p ausga
 
 
 
-int LIC_Decompress(LIC_status_p Status, uint8_p eingabe, int anzahl, uint8_p ausgabe, size_t max_speicher) {
+int LIC_Decompress(LIC_status_p Status, uint8_cp eingabe, int anzahl, uint8_p ausgabe, size_t max_speicher) {
 /*
  *  Anzahl der Dekomprimierten Bytes 
  *  <0 insufficient storage 
